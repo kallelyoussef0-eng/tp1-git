@@ -246,12 +246,13 @@ def redraw_window(win, board, time, strikes):
 
 
 def format_time(secs):
-    sec = secs%60
-    minute = secs//60
-    hour = minute//60
+    sec = secs % 60
+    minute = secs // 60
+    hour = minute // 60
 
-    mat = " " + str(minute) + ":" + str(sec)
-    return mat
+    if hour:
+        return f" {hour}:{minute % 60:02d}:{sec:02d}"
+    return f" {minute:02d}:{sec:02d}"
 
 
 def main():
