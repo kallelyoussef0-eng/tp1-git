@@ -75,6 +75,8 @@ class Grid:
         self.selected = (row, col)
 
     def clear(self):
+        if self.selected is None:
+            return
         row, col = self.selected
         if self.cubes[row][col].value == 0:
             self.cubes[row][col].set_temp(0)
@@ -313,7 +315,7 @@ def main():
                 if event.key == pygame.K_SPACE:
                     board.solve_gui()
 
-                if event.key == pygame.K_RETURN:
+                if event.key == pygame.K_RETURN and board.selected is not None:
                     i, j = board.selected
                     if board.cubes[i][j].temp != 0:
                         if board.place(board.cubes[i][j].temp):
