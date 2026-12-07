@@ -311,7 +311,8 @@ def main():
                     key = None
 
                 if event.key == pygame.K_SPACE:
-                    board.solve_gui()
+                    if not board.solve_gui():
+                        print("No solution")
 
                 if event.key == pygame.K_RETURN:
                     i, j = board.selected
