@@ -84,7 +84,7 @@ class Grid:
         :param: pos
         :return: (row, col)
         """
-        if pos[0] < self.width and pos[1] < self.height:
+        if 0 <= pos[0] < self.width and 0 <= pos[1] < self.height:
             gap = self.width / 9
             x = pos[0] // gap
             y = pos[1] // gap
