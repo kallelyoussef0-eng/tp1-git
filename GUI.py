@@ -132,7 +132,7 @@ class Grid:
                 self.cubes[row][col].draw_change(self.win, True)
                 self.update_model()
                 pygame.display.update()
-                pygame.time.delay(100)
+                pygame.time.delay(75)
 
                 if self.solve_gui():
                     return True
@@ -142,7 +142,7 @@ class Grid:
                 self.update_model()
                 self.cubes[row][col].draw_change(self.win, False)
                 pygame.display.update()
-                pygame.time.delay(100)
+                pygame.time.delay(75)
 
         return False
 
@@ -175,7 +175,7 @@ class Cube:
             win.blit(text, (x + (gap/2 - text.get_width()/2), y + (gap/2 - text.get_height()/2)))
 
         if self.selected:
-            pygame.draw.rect(win, (255,0,0), (x,y, gap ,gap), 3)
+            pygame.draw.rect(win, (0, 100, 255), (x, y, gap, gap), 3)
 
     def draw_change(self, win, g=True):
         fnt = pygame.font.SysFont("comicsans", 40)
@@ -250,14 +250,13 @@ def format_time(secs):
     minute = secs // 60
     hour = minute // 60
 
-    if hour:
-        return f" {hour}:{minute % 60:02d}:{sec:02d}"
-    return f" {minute:02d}:{sec:02d}"
+    mat = " " + str(minute) + ":" + str(sec)
+    return mat
 
 
 def main():
     win = pygame.display.set_mode((540,600))
-    pygame.display.set_caption("Sudoku")
+    pygame.display.set_caption("Sudoku Solver")
     board = Grid(9, 9, 540, 540, win)
     key = None
     run = True
